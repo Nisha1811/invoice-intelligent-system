@@ -43,6 +43,7 @@ CHAT_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 SUPPORTED_PDF = {".pdf"}
 SUPPORTED_IMAGE = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff"}
 WINDOWS_TESSERACT_PATH = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+LINUX_TESSERACT_PATH = Path("/usr/bin/tesseract")
 EXAMPLE_QUESTIONS = [
     "What is the total amount?",
     "What is the invoice number?",
@@ -54,6 +55,8 @@ EXAMPLE_QUESTIONS = [
 
 if WINDOWS_TESSERACT_PATH.exists():
     pytesseract.pytesseract.tesseract_cmd = str(WINDOWS_TESSERACT_PATH)
+elif LINUX_TESSERACT_PATH.exists():
+    pytesseract.pytesseract.tesseract_cmd = str(LINUX_TESSERACT_PATH)
 
 
 @dataclass

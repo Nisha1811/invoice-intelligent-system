@@ -37,6 +37,12 @@ GROQ_MODEL=llama-3.3-70b-versatile
 
 For image invoices, install Tesseract OCR on Windows and make sure it is available in PATH.
 
+For Streamlit Cloud deployment, keep `packages.txt` in the project. It installs the system OCR package:
+
+```bash
+tesseract-ocr
+```
+
 ## Run the Final App
 
 ```bash
